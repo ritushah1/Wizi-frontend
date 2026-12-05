@@ -1,0 +1,318 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:hrms/base/common_methods.dart';
+import 'package:hrms/base/req_constants.dart';
+import 'package:hrms/base/session_expire_alert.dart';
+import 'package:hrms/custom_widgets/misc/empty_widget.dart';
+import 'package:hrms/main.dart';
+import 'package:hrms/responsive_ui/responsive_ui.dart';
+
+import '../../base/app_colors.dart';
+import '../../base/constants.dart';
+import '../../network/network.dart';
+import 'package:hrms/models/menu/master/visit_custom_fields/customer_model.dart';
+
+class FilterVisitCustomerData {
+  final List<int?> selectedIds;
+  final List<String> selectedUsers;
+
+  FilterVisitCustomerData(this.selectedIds, this.selectedUsers);
+}
+
+class FilterVisitCustomerScreen extends StatefulWidget {
+  final String? cmpId;
+  final bool isMultiple;
+
+  const FilterVisitCustomerScreen({
+    super.key,
+    this.cmpId,
+    this.isMultiple = true,
+  });
+
+  @override
+  State<FilterVisitCustomerScreen> createState() => _FilterVisitCustomerScreenState();
+}
+
+class _FilterVisitCustomerScreenState extends State<FilterVisitCustomerScreen> {
+  bool _loading = false;
+  final List<Data> userList = [];
+  List<Data> duplicateList = [];
+  List<int?> selectedIds = [];
+  List<String> selectedUsers = [];
+  bool isMultiSelect = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await loadUserData();
+    });
+  }
+
+  Future<void> loadUserData() async {
+    setState(() => _loading = true);
+
+    var result = await checkConnectivity();
+    if (!result) {
+      setState(() => _loading = false);
+      connectionToast(context);
+      return;
+    }
+
+    String url = AppColors.baseURL + customerUrl;
+
+    Map req = {
+      paramCompanyMasterId: widget.cmpId,
+      "page": "",
+      "limit": "",
+    };
+
+    await Network().getCustomerData(url, jsonEncode(req)).then((resp) {
+      if (resp.status == 200) {
+        userList.clear();
+        duplicateList.clear();
+
+        resp.data?.forEach((element) {
+          userList.add(element);
+          duplicateList.add(element);
+        });
+
+        setState(() => _loading = false);
+      } else if (resp.status == sessionTimeout) {
+        setState(() => _loading = false);
+        SessionExpireAlert().show(context);
+      } else {
+        setState(() => _loading = false);
+        customToast(AppColors.baseError);
+      }
+    }).catchError((e) {
+      if (mounted) {
+        setState(() => _loading = false);
+        customToast(e.toString());
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double height = MediaQuery.of(context).size.height;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          "Select Customer",
+          style: setAppBarStyle(context),
+        ),
+        centerTitle: true,
+        leadingWidth: MediaQuery.of(context).size.width * 0.10,
+        toolbarHeight: responsiveUi().adjustHeight(height) * 0.05,
+        iconTheme: setIconThemeStyle(context),
+        actions: [
+          Visibility(
+            visible: selectedIds.isNotEmpty && widget.isMultiple,
+            child: setActionIconStyle(
+              context,
+              icon: Icons.check,
+              onTap: () {
+                Navigator.pop(
+                  context,
+                  FilterVisitCustomerData(selectedIds, selectedUsers),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              Container(
+                color: Colors.grey,
+                padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10.0),
+                child: TextField(
+                  onTapOutside: (event) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                  },
+                  onChanged: (value) {
+                    filterSearchResults(value);
+                  },
+                  style: setTitleStyle(context),
+                  decoration: InputDecoration(
+                      fillColor: Colors.white,
+                      filled: true,
+                      hintText: "Search Here",
+                      hintStyle: setTitleStyle(context),
+                      contentPadding: const EdgeInsets.only(left: 10.0),
+                      prefixIcon: const Icon(Icons.search),
+                      border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(15.0)))),
+                ),
+              ),
+              Expanded(
+                child: _loading
+                    ? SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.9,
+                        child: const Center(child: const CircularProgressIndicator()),
+                      )
+                    : userList.isNotEmpty
+                        ? Column(
+                            children: [
+                              Visibility(
+                                visible: widget.isMultiple,
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 15.0),
+                                      child: Row(
+                                        children: [
+                                          Checkbox(
+                                            value: selectedIds.length == userList.length,
+                                            onChanged: (value) {
+                                              selectedIds.clear();
+                                              selectedUsers.clear();
+                                              if (value == true) {
+                                                for (var element in userList) {
+                                                  element.isSelected = true;
+                                                  selectedIds.add(element.customerID);
+                                                  selectedUsers.add('${element.customerName}');
+                                                }
+                                              } else {
+                                                for (var element in userList) {
+                                                  element.isSelected = false;
+                                                }
+                                              }
+                                              setState(() {});
+                                            },
+                                          ),
+                                          Expanded(
+                                            child: ListTile(
+                                              title: Text(
+                                                "Select All",
+                                                style: setTitleStyle(context),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                      child: Divider(
+                                        thickness: 2,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Expanded(
+                                child: ListView.separated(
+                                  shrinkWrap: true,
+                                  itemCount: userList.length,
+                                  padding: const EdgeInsets.only(bottom: 15.0),
+                                  separatorBuilder: (context, index) {
+                                    return const Divider(
+                                      color: Colors.grey,
+                                      height: 1.0,
+                                    );
+                                  },
+                                  itemBuilder: (BuildContext context, int index) {
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 15.0),
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          if (widget.isMultiple == true) {
+                                            userList[index].isSelected = !userList[index].isSelected;
+                                            if (userList[index].isSelected) {
+                                              selectedIds.add(userList[index].customerID);
+                                              selectedUsers.add('${userList[index].customerName}');
+                                            } else {
+                                              selectedIds.remove(userList[index].customerID);
+                                              selectedUsers.remove(userList[index].customerName);
+                                            }
+                                          } else {
+                                            // Single selection logic
+                                            // Clear previous selections
+                                            for (var user in userList) {
+                                              user.isSelected = false;
+                                            }
+                                            // Select the current one
+                                            userList[index].isSelected = true;
+                                            selectedIds = [userList[index].customerID];
+                                            selectedUsers = [userList[index].customerName!];
+                                            Navigator.pop(
+                                              context,
+                                              FilterVisitCustomerData(selectedIds, selectedUsers),
+                                            );
+                                          }
+                                          setState(() {});
+                                        },
+                                        child: Row(
+                                          children: [
+                                            if (widget.isMultiple == true) ...[
+                                              Checkbox(
+                                                value: userList[index].isSelected,
+                                                onChanged: (value) {
+                                                  userList[index].isSelected = value ?? false;
+                                                  if (userList[index].isSelected) {
+                                                    selectedIds.add(userList[index].customerID);
+                                                    selectedUsers.add('${userList[index].customerName}');
+                                                  } else {
+                                                    selectedIds.remove(userList[index].customerID);
+                                                    selectedUsers.remove(userList[index].customerName);
+                                                  }
+                                                  setState(() {});
+                                                },
+                                              ),
+                                            ],
+                                            Expanded(
+                                              child: ListTile(
+                                                title: Text(
+                                                  "${userList[index].customerName} ",
+                                                  style: setTitleStyle(context),
+                                                ),
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          )
+                        : Visibility(visible: !_loading, child: const EmptyWidget(msg: "No user available")),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  //
+  void filterSearchResults(String query) {
+    List<Data> dummySearchList = [];
+    dummySearchList.addAll(duplicateList);
+
+    if (query.isNotEmpty) {
+      List<Data> dummyListData = <Data>[];
+      for (var item in dummySearchList) {
+        String name = "${item.customerName}".toLowerCase();
+        if (name.contains(query.toLowerCase())) {
+          dummyListData.add(item);
+        }
+      }
+      setState(() {
+        userList.clear();
+        userList.addAll(dummyListData);
+      });
+      return;
+    } else {
+      userList.clear();
+      userList.addAll(duplicateList);
+      setState(() {});
+    }
+  }
+}

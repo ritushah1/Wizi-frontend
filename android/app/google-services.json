@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "263241512006",
+    "project_id": "tankhwapatrapro",
+    "storage_bucket": "tankhwapatrapro.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:263241512006:android:93dcb6ba608a8309a60647",
+        "android_client_info": {
+          "package_name": "com.mehtasoftech.tankhwapatrapro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "263241512006-lb9m6g9ckek5t45rdjkpf94l8go456ib.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbZUkkPDGByL8FpDF9cBymPPZhN8iKWHA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "263241512006-lb9m6g9ckek5t45rdjkpf94l8go456ib.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

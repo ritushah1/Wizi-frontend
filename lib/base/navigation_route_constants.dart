@@ -1,0 +1,424 @@
+const String addProductRoute = '/addProduct';
+const String addVisitPurposeRoute = '/addVisitPurpose';
+const String visitListScreenRoute = "/visitList";
+const String addVisitRoute = "/addVisit";
+const String customerScreenRoute = "/customer";
+const String selectCustomerRoute = "/selectCustomer";
+const String selectUserRoute = "/selectUser";
+const String selectProductRoute = "/selectProduct";
+const String selectProductMultiRoute = "/selectProductMulti";
+const String selectVisitPurposeRoute = "/selectVisitPurpose";
+const String addCustomerRoute = "/addCustomer";
+const String attendanceScreenRoute = "/attendance";
+const String AttendancesummaryRoute = "/Attendancesummary";
+const String tourScreenRoute = "/tour";
+const String tourAuthorizationRoute = "/tourAuthorization";
+const String visitAuthorizationRoute = "/visitAuthorization";
+const String vechileMeterDetails = "/vechilemeterdetails";
+const String addTourExpenseRoute = "/addTour";
+const String expenseListRoute = "/expense";
+const String advanceListRoute = "/advance";
+const String loanListRoute = "/loan";
+const String penaltyListRoute = "/penalty";
+const String depositeListRoute = "/deposit";
+const String salaryslipListRoute = "/salaryslip";
+//const String AssignAssetsListRoute = "/assignassets";
+const String myAssetPath = "/assets";
+const String teamexpenseListRoute = "/teamexpense";
+const String AssetsMenuListRoute = "/AssetsMenuListRoute";
+const String teamAttendanceRoute = "/teamAttendance";
+const String teamVisitRoute = "/teamVisit";
+const String loanMasterRoute = "/loanMasterRoute";
+
+const String getpassListRoute = '/getpass';
+const String gatePassEntryRoute = '/gatepassEntry';
+const String myGatePassRoute = '/myGatePass';
+const String selectEmployeeRoute = '/selectEmployee';
+const String selectVisitorRoute = '/selectVisitor';
+const String addGatePassRoute = '/addGatePass';
+const String userGatePassRoute = '/userGatePass';
+const String editGatePassRoute = '/editGatePass';
+const String selectMeetingRoute = '/selectmeeting';
+const String gatepassAddCustomerRoute = "/gatepassAddCustomer";
+const String leave_authorization = "\leaveauthorization";
+
+// Me Route
+
+const String branchRoute = '/branch';
+const String departmentRoute = '/department';
+const String designationRoute = '/designation';
+const String companydocumentRoute = '/companyDocuments';
+const String familyDetailsRoute = '/familyDetails';
+const String addressRoute = "/address";
+const String experienceRoute = "/experience";
+const String educationRoute = "/education";
+const String shiftRoute = "/shift";
+const String weekoffRoute = "/weekoff";
+const String holidayRoute = "/holiday";
+const String employeejoinRoute = "/employeejoin";
+const String userexpensescreenRoute = "/userexpensescreen";
+const String leaveauthorizationrequestscreenRoute = "/leaveauthorizationrequestscreen";
+const String authorizationrequestscreenRoute = "/authorizationrequestscreen";
+const String FilterUserRoute = '/FilterUser';
+const String reportstoRoute = '/reportstoRoute';
+const String listsignatureRoute = '/listsignatureRoute';
+const String attendancepolicyRoute = '/attendancepolicyRoute';
+const String DailyReportingRoute = '/dailyreporting';
+const String DailyTeamReportingRoute = '/dailyteamreporting';
+const String addDailyReportingRoute = '/adddailyreport';
+const String leavebalanceRoute = "leavebalanceroute";
+const String AssignTaskRoute = '/assignTask';
+const String addassignTaskRoute = '/addassignTask';
+const String HrdashboardRoute = "/hrdashboard";
+
+const String taskStageRoute = '/taskstageroute';
+const String TaskDashboardRoute = '/taskDeshboard';
+const String skillSetsScreenRoute = '/skillSets';
+const String skillSetsAuthForm = '/skillSetAuth';
+const String skillSetsMenu = '/skillSetMenu';
+
+const String taskTeamDailyReport = '/TeamDailyReportScreen';
+const String penaltyList = '/PenaltyList';
+const String employeedocument = "/employeedocument";
+const String outsideAttendanceRoute = "/outsideAttendanceRoute";
+const String myOutsideAttendanceRoute = "/myOutsideAttendanceRoute";
+const String teamOutsideAttendanceRoute = "/teamOutsideAttendanceRoute";
+const String myInsentiveRoute = "/myInsentiveRoute";
+const String advancePaymentRoute = "/myAdvancePaymentRoute";
+
+const String HelpDeskRoute = "/HelpDeskRoute";
+const String ticketScreenRoute = "/ticketRoute";
+const String ticketDashboardRoute = "/ticketDashboardRoute";
+const String allTicketRoute = "/AllTicketScreen";
+
+const String PolicyDocument = 'PolicydocumentScreen';
+
+const String AssetMasterList = '/AssetMasterListScreen';
+const String locationDashboardRoute = '/LocationDashboardRoute';
+const String AssignAssetsListRoute = "/assignassets";
+const String assetCategoryList = '/assetCategoryListScreen';
+const String changePasswordMaster = '/ChangePasswordMaster';
+
+// const String checklistroute = '/ViewCheckList';
+const String checkListRoute = '/CheckList';
+const String myCheckListRoute = '/MyCheckList';
+const String adminchecklist = '/ViewAdminCheckListScreen';
+
+const String dailyAttendanceRoute = "dailyAttendanceRoute";
+const String singleAttendanceRoute = "singleAttendanceRoute";
+
+const String preBoardingMenu = '/PreBoardingMenuScreen';
+const String hrPreBoardingReq = '/HrPreBoardingReqScreen';
+const String preBoardingReq = '/PreBoardingReqScreen';
+
+const String investmentDeclarationRoute = '/investmentDeclarationRoute';
+const String investmentDeclarationRequestRoute = '/investmentDeclarationRequestRoute';
+const String investmentDeclarationMenu = '/investmentDeclarationMenu';
+
+const String moodTrackerMenu = '/moodTrackerMenu';
+const String mySentimentsScreen = '/mySentimentsMenu';
+const String gatePassDashboardRoute = '/gatePassDashboard';
+const String masterMenuRoute = '/MasterMenuScreen';
+const String ShiftScreenRoute = '/ShiftScreenRoute';
+// const String shiftValidateRoute = '/shiftValidateRoute';
+const String masterManualAttendanceRoute = '/manualScreenRoute';
+const String leaveOpeningBalanceRoute = '/leaveOpeningBalanceRoute';
+//Master
+const String branchMenuRoute = '/branchMenuRoute';
+const String viewDepartmentScreenRoute = '/departmentScreenRoute';
+const String viewDesignation = '/DesignationScreen';
+const String companyMasterList = '/CompanyMasterListScreen';
+const String updateCompanyMaster = 'companymaster/v1/updatebyid';
+const String selectMultipleCompanyRoute = '/selectMultipleCompanyRoute';
+const String lateComeEarlyGoPolicy = '/LateComeEarlyGoListScreen';
+const String employeeMaster = '/EmployeeMasterScreen';
+
+const String hrLeaveTypeList = '/HrLeaveTypeScreen';
+const String salaryPolicyList = '/SalaryPolicyScreen';
+const String salaryGradeList = '/salaryGradeScreen';
+
+const String viewWeekOffPolicy = '/viewWeekOffPolicy';
+const String holidayPolicyLists = '/holidayPolicyLists';
+const String reportsList = '/ReportsMenuScreen';
+
+const String leaveApplicationReportRoute = '/leaveApplicationReportRoute';
+const String attendanceRegister1 = '/AttendanceRegisterOneScreen';
+const String attendanceRegister2 = '/AttendanceRegisterTwoScreen';
+const String consolidatedReport = '/ConsolidatedReportScreen';
+const String lateinEarlyGoReport = '/LateinEarlygoFiltter';
+const String leaveBalSummaryReport = '/LeaveBalSummaryScreen';
+const String punchInPunchOutReport = '/PunchInPunchOutFilterScreen';
+const String expenseReport = '/ExpenseReportScreen';
+const String salaryRegisterReport = '/SalaryRegisterReportScreen';
+const String fyLeaveReport = '/FyLeaveReportScreen';
+const String monthlyAttendanceReport = '/MonthlyAttendanceReportScreen';
+const String salaryRegisterWithDateOfPay = '/SalaryRegisterDatePayScreen';
+const String employeeWiseSalaryReport = '/EmployeeWiseSalaryReportScreen';
+const String advanceReportFilterScreen = '/AdvanceReportFilterScreen';
+const String assetReportFilterScreen = '/AssetReportFilterScreen';
+const String ctcMasterReportFilterScreen = '/CTCMasterReportFilterScreen';
+const String depositReportFilterScreen = '/DepositReportFilterScreen';
+const String esicReportFilterScreen = '/esicReportFilterScreen';
+const String ndaFilterReportScreen = '/NDAFilterReportScreen';
+
+//pms
+const String reviewRequest = '/reviewRequestScreen';
+const String pmsMenuScreen = '/pmsMenuScreenRoute';
+const String pmsPolicyRoute = "pmsPolicyRoute";
+const String faceVerificationScreen = "faceVerificationRoute";
+const String pmsMenu = '/PmsMenuScreen';
+const String pmsGoal = '/GoalsListPmsScreen';
+const String empGoal = '/EmpGoalListScreen';
+const String goalSetting = '/GoalSettingsListScreen';
+const String kraList = '/KraListScreen';
+const String kpiList = '/KpiListScreen';
+const String goalReview = '/GoalReviewScreen';
+const String goalReviewRequest = '/GoalReviewReqScreen';
+// new menu
+const String reviewForm = '/ReviewFormScreen';
+const String performanceReview = '/PerformanceReviewScreen';
+const String setPerformanceReview = '/SetPerformanceReviewScreen';
+const String performanceReviewReport = '/PerformanceReviewReportScreen';
+//employee gatepass
+const String GatePassMenu = "GatePassMenuScreenRoute";
+const String GatePassReq = "GatePassReqScreenRoute";
+const String GatePassAuthReq = "GatePassAuthReqScreenRoute";
+
+const String viewAttendancePolicy = '/viewAttendancePolicyScreen';
+
+const String employeeGatePassMenuRoute = "/employeeGatePassMenuRoute";
+const String employeeGatePassRoute = "/employeeGatePassRoute";
+const String myEmployeeGatePassRoute = "/myEmployeeGatePassRoute";
+const String addMyEmployeeGatePassRoute = '/addMyEmployeeGatePassRoute';
+const String addEmployeeGatePassRoute = '/addEmployeeGatePassRoute';
+
+const String workingLocationMaster = '/workingLocationMaster';
+const String rolesMasterScreen = '/rolesMasterScreen';
+const String userPermission = '/userPermission';
+const String setAuthRoute = '/setAuthRoute';
+const String authReplace = '/authReplace';
+const String division = '/DivisionScreen';
+const String workingArea = '/WorkingAreaScreen';
+const String visitFormCustomize = '/VisitFormCustomizeScreen';
+
+const String visitReportMaster = '/VisitPurposeMasterScreen';
+const String visitReportCustomizeMaster = '/visitReportCustomizeMaster';
+const String hrSalaryField = '/HrSalaryFieldScreen';
+const String announcement = '/AnnouncementListScreen';
+const String compensatoryOff = '/CompensatoryOffScreen';
+const String attendanceBonusPolicy = '/AttendanceBonusPolicyScreen';
+const String expenseCategory = '/expenseCategoryScreen';
+const String expenseHead = '/expenseHeadScreen';
+const String depositCategoryMasterScreen = '/DepositCategoryMasterScreenScreen';
+const String penaltyTypeMasterScreen = '/PenaltyTypeMasterScreen';
+const String taskStages = '/taskStage';
+
+const String biometricList = '/biometric';
+const String pendingAttendanceSyncRoute = '/pendingAttendanceSyncRoute';
+const String employeeLeavePolicy = '/EmployeeLeavePolicyScreen';
+const String ndaCategory = '/NdaCategoryScreen';
+const String ndaEmployee = '/NdaEmployeeScreen';
+const String addManualLeaveRoute = '/addManualLeaveScreen';
+const String myPayRoute = '/myPayScreen';
+const String contractorList = '/ContractorScreen';
+
+const String myIncomeTaxRegimeRoute = '/myIncomeTaxRegimeRoute';
+const String employeeTaxRegimeMenu = '/employeeTaxRegimeMenu';
+// Utility
+const String utilityMenu = '/UtilityMenuScreen';
+const String letterTemplate = '/LetterTemplateScreen';
+const String mailSetup = '/MailSetupScreen';
+const String notificationSetup = '/NotificationSetupScreen';
+const String mailTemplate = '/MailTemplateScreen';
+const String offerLetter = '/OfferLetterScreen';
+const String leaveCancellation = '/LeaveCancellationScreen';
+const String SingleUserSelect = '/SingleUserSelect';
+const String autoMailSetupRoute = '/AutoMailSetupRoute';
+const String joiningLetterRoute = '/JoiningLetterRoute';
+const String erpIntegrationRoute = '/ErpIntegrationScreen';
+const String appointmentLetterRoute = '/AppointmentLetterRoute';
+const String relievingLetterRoute = '/RelievingLetterRoute';
+const String disengagementLetterRoute = '/DisengagementLetterRoute';
+const String transferLetterRoute = '/TransferLetterRoute';
+const String discrepancyLetterRoute = '/DiscrepancyLetterScreen';
+const String workAgreementRoute = '/WorkAgreementRoute';
+
+const String idCardRoute = '/idCardRoute';
+const String attendanceTabMenu = '/attendanceTabMenuRoute';
+
+// govt report
+
+const String govtReportsMenu = '/GovtReportsMenuScreen';
+const String attendanceSheet = '/AttendanceSheetScreen';
+const String form21 = '/Form21Screen';
+const String formDattendanceRegister = '/FormDattendanceRegisterScreen';
+const String formXVImasterRoll = '/FormXVImasterRollScreen';
+const String pfReport = "/PfReportScreen";
+const String visitReportSummary = "/VisitReportSummaryScreen";
+const String hourlySalaryRegister = "/HourlySalaryRegisterScreen";
+const String penaltyReport = "/PenaltyReportScreen";
+const String pFChallan = "/PfChallanScreen";
+const String esicChallan = "/EsicChallanScreen";
+const String leaveBalanceReport = "/LeaveBalanceReportScreen";
+const String loanReport = "/loanReportScreen";
+const String shiftWiseAttendanceCountReport = "/ShiftWiseAttendanceCountReportScreen";
+const String documentExpiryReport = "/documentExpiryReportScreen";
+const String visitReport = "/VisitReportScreen";
+
+// Overtime req route
+const String Overtimemenu = '/OvertimeMenu';
+const String Overtimereq = "/OvertimeReq";
+const String overtimeReport = "/OvertimeReportScreen";
+const String userwiseOvertime = "/UserwiseOvertimeScreen";
+const String consolidateOvertimeReport = "/ConsolidateOvertimeReport";
+const String dailyOvertimeReport = "/DailyOvertimeReportScreen";
+const String myOvertimeRoute = "/MyOvertimeScreen";
+const String teamOvertimePlanningRoute = "/TeamOvertimePlanningScreen";
+
+const String form16 = '/form16Route';
+const String foodAllowancePolicy = '/FoodAllowancePolicyScreen';
+const String incentiveTypeRoute = '/IncentiveTypeScreen';
+const String resignationProcessRoute = '/ResignationProcessScreen';
+const String myTeamStructure = '/myTeamStructureRoute';
+const String myTeamMenuScreen = '/myTeamMenuScreenRoute';
+const String orgStructureScreen = '/orgStructureScreenRoute';
+
+const String profileLockUnlock = '/ProfileLockUnlockScreen';
+const String employeeIdCard = '/EmpIdCardScreen';
+const String employeeJoiningRequest = '/EmpJoiningReqScreen';
+const String empJoiningReqAuth = '/EmpJoiningReqAuthScreen';
+const String anonymousFeedback = '/AnonymousFeedback';
+const String anonymousFeedbackList = '/AnonymousFeedBackListScreen';
+
+const String serviceMenuRoute = '/serviceMenuRoute';
+const String headOfDeptScreen = '/headOfDeptScreenRoute';
+const String complainVisitScreen = '/complainVisitScreenRoute';
+const String pendingComplain = '/PendingEmployeeVisit';
+const String authComplainList = '/AuthComplainList';
+
+const String myCompensatoryOffScreenRoute = '/MyCompensatoryOffScreen';
+const String CompensatoryOffAuthScreenRoute = '/CompensatoryOffAuthScreen';
+
+const String resignationList = '/ResignationListScreen';
+const String offBoardingMenu = '/OffBoardingMenuScreen';
+const String resignationRequestMenu = '/ResignationRequestMenuScreen';
+const String addRegistrationScreen = '/AddRegistrationScreen';
+const String resignationTakMenu = '/resignationTakMenuScreen';
+const String weekOffShuffleMenu = '/weekOffShuffleMenuScreen';
+const String attendanceRegisterThreeMenu = '/attendanceRegisterThreeMenuScreen';
+const String attendanceRegisterFourMenu = '/attendanceRegisterFourMenuScreen';
+const String attendanceCorrection = '/AttendanceCorrectionScreen';
+const String attendancecorrectionauthorizations = '/attendancecorrectionauthorizations';
+const String jobPostingRoute = '/jobPostingScreenRoute';
+const String jobApplicationRoute = '/jobApplicationScreenRoute';
+const String myOutDoorDutyRoute = '/myOutDoorDutyRoute';
+const String outDoorDutyAuthRoute = '/outDoorDutyAuthRoute';
+const String outDoorDutyCancellationRoute = '/outDoorDutyCancellationRoute';
+const String outDoorDutyReportRoute = '/outDoorDutyReportRoute';
+const String shiftRoasterFilter = '/shiftRoasterFilter';
+const String myShortLeave = '/myShortLeave';
+const String shortAuthLeave = '/shortAuthLeave';
+const String shortAuthCancellation = '/shortAuthCancellation';
+const String shortAuthReport = '/shortAuthReport';
+const String designationWiseDoc = '/designationWiseDoc';
+const String shortLeavePolicy = '/ShortLeaveScreen';
+const String joiningDocumentType = '/DocumentTypeScreen';
+const String punchInOutForTdayRoute = '/empWiseAttendanceScreen';
+const String jobRoleType = '/JobRoleTypeScreen';
+const String incrementReport = '/incrementReportScreen';
+const String projectScreenRoute = '/projectScreenRoute';
+const String AdReasonScreenRoute = '/AdReasonScreenRoute';
+const String siteScreenRoute = '/siteScreenRoute';
+const String officeExpenseCatRoute = '/officeExpenseCatRoute';
+const String officeExpenseHeadRoute = '/officeExpenseHeadRoute';
+const String orgAuthRoute = '/orgAuthRoute';
+const String allocateOfficeExpRoute = '/allocateOfficeExpRoute';
+const String officeExpRoute = '/officeExpRoute';
+const String officeExpRequestRoute = '/officeExpRequestRoute';
+const String experienceLetterRoute = '/experienceLetterRoute';
+const String confirmationLetterRoute = '/confirmationLetterRoute';
+const String incrementLetterRoute = '/incrementLetterRoute';
+const String terminationLetterRoute = '/terminationLetterRoute';
+const String empGoalReportRoute = '/empGoalReportRoute';
+const String consolidateGoalReportRoute = '/consolidateGoalReportRoute';
+const String myGoalScreenRoute = '/myGoalScreenRoute';
+const String dailyCostScreenRoute = '/dailyCostScreenRoute';
+const String myWfhScreenRoute = '/myWfhScreenRoute';
+const String myWfhAuthScreenRoute = '/myWfhAuthScreenRoute';
+const String teamAdvanceRequestScreenRoute = '/teamAdvanceRequestScreenRoute';
+const String visitCustomerIndustryScreenRoute = '/visitCustomerIndustryScreenRoute';
+const String orgDocumentsScreenRoute = '/orgDocumentsScreenRoute';
+const String expensePurposeMasterScreenRoute = '/expensePurposeMasterScreenRoute';
+const String myExpenseAdvanceScreenRoute = '/myExpenseAdvanceScreenRoute';
+const String expenseAdvanceRequestAuthScreenRoute = '/expenseAdvanceRequestAuthScreenRoute';
+const String expenseAdvanceRequestScreenRoute = '/expenseAdvanceRequestScreenRoute';
+const String taskReportScreenRoute = '/taskReportScreenRoute';
+const String adminResignationScreenRoute = '/adminResignationScreenRoute';
+const String adminExtraDayAuthScreenRoute = '/adminExtraDayAuthScreenRoute';
+const String extraDayAuthScreenRoute = '/extraDayAuthScreenRoute';
+const String adminCompOffAuthScreenRoute = '/adminCompOffAuthScreenRoute';
+const String bankAuthRequestScreenRoute = '/bankAuthRequestScreenRoute';
+const String adminOutdoorDutyAuthRoute = '/adminOutdoorDutyAuthRoute';
+const String adminAttendanceCorrectionAuthRoute = '/adminAttendanceCorrectionAuthRoute';
+const String adminShortLeaveAuthRoute = '/adminShortLeaveAuthRoute';
+const String orgDocumentsPolicyScreenRoute = '/orgDocumentsPolicyScreenRoute';
+const String myExpenseLedgerScreenRoute = '/myExpenseLedgerScreenRoute';
+const String adminLeaveAuthScreenRoute = '/adminLeaveAuthScreenRoute';
+const String customerWiseVisitReportScreenRoute = '/customerWiseVisitReportScreenRoute';
+const String kmsReportScreenRoute = '/KmsReportFilterScreen';
+const String workFromHomeReportScreenRoute = '/workFromHomeReportFilterScreen';
+const String lwfReportScreenRoute = '/lwfReportScreenRoute';
+const String missPunchReportScreenRoute = '/missPunchReportFilterScreen';
+const String bankStatementReportFilterScreenRoute = '/bankStatementReportFilterScreen';
+const String dailyHourlyReportFilterScreenRoute = '/dailyHourlyReportFilterScreen';
+const String dailyHourlyReportListScreenRoute = '/dailyHourlyReportListScreen';
+const String employeeReportsToReportFilterScreenRoute = '/employeeReportsToReportFilterScreen';
+const String tallyFormatAttendanceReportFilterScreenRoute = '/tallyFormatAttendanceReportFilterScreen';
+const String dailyInOutReportFilterScreenRoute = '/dailyInOutReportFilterScreen';
+const String shiftDeptWiseAttendanceReportFilterScreenRoute = '/shiftDeptWiseAttendanceReportFilterScreen';
+const String monthlySalarySummaryRegister = '/MonthlySalarySummaryRegisterFilterScreen';
+const String weekOffDayWorkReport = '/WeekOffDayWorkReportFilterScreen';
+const String slotWiseAttendanceReport = '/SlotWiseAttendanceReportFilterScreen';
+const String salaryWagesSheet = '/SalaryWagesSheetFilterScreen';
+const String serviceChargesBill = '/ServiceChargesBillFilterScreen';
+const String labourChargesBill = '/LabourChargesBillFilterScreen';
+const String overtimeSheetWithEsic = '/OvertimeSheetWithEsicFilterScreen';
+const String salarySummaryRoute = '/SalarySummaryFilterScreen';
+const String bonusReportRoute = '/BonusReportFilterScreen';
+const String professionalTaxRegisterRoute = '/ProfessionalTaxRegisterFilterScreen';
+const String attendanceCorrectionRequest = '/AttendanceCorrectionRequestFilterScreen';
+const String expenseClaimReportRoute = '/ExpenseClaimReportFilterScreen';
+const String officeExpenseReportRoute = '/OfficeExpenseReportListScreen';
+const String employeeJoinExitReportRoute = '/EmployeeJoinExitReportFilterScreen';
+const String employeeExpenseLedgerRoute = '/EmployeeExpenseLedgerFilterScreen';
+const String employeeOfficeExpenseLedgerRoute = '/EmployeeOfficeExpenseLedgerFilterScreen';
+const String attendanceCorrectionReportRoute = '/AttendanceCorrectionReportFilterScreen';
+const String physicalAbsentReportRoute = '/physicalAbsentReportRoute';
+const String loanReportWithEmiRoute = '/LoanReportWithEmiFilterScreen';
+const String projectWiseSalaryReportRoute = '/ProjectWiseSalaryReportFilterScreen';
+const String wagesSalaryRegisterRoute = '/WagesSalaryRegisterFilterScreen';
+const String probationAssessmentFormRoute = '/probationAssessmentFormRoute';
+const String probationAssessmentRequestRoute =
+    '/probationAssessmentRequestRoute';
+const String visitMeetingPurposeRoute = '/visitMeetingPurposeRoute';
+const String myMeetingVisitRoute = '/myMeetingVisitRoute';
+const String selectMeetingPurposeRoute = '/selectMeetingPurpose';
+const String assignedTicketScreenRoute = '/assignedTicketScreenRoute';
+const String loanReqAuthScreenRoute = '/loanReqAuthScreenRoute';
+const String adminLoanReqAuthScreenRoute = '/adminLoanReqAuthScreenRoute';
+const String myLettersScreenRoute = '/myLettersScreenRoute';
+const String myJoiningDocumentRoute = '/myJoiningDocumentRoute';
+const String reporteeWiseShiftRoaster = '/reporteeWiseShiftRoaster';
+const String manpowerRequisitionRoute = '/ManpowerRequisitionScreen';
+const String manpowerRequisitionAuthRoute = '/ManpowerRequisitionAuthScreen';
+const String manpowerRequisitionRequestReportRoute = '/ManpowerRequisitionRequestReportScreen';
+const String expensePolicyRoute = '/expensePolicyRoute';
+const String performanceImprovementPlanRoute = '/performanceImprovementPlanRoute';
+const String performanceImprovementPlanRequestRoute = '/performanceImprovementPlanRequestRoute';
+const String performanceImprovementPlanReviewRoute = '/performanceImprovementPlanReviewRoute';
+const String teamDailyAttendanceFilterRoute = '/teamDailyAttendanceFilterRoute';
+const String twoFactorAuthenticationRoute = '/twoFactorAuthenticationRoute';
+const String salaryIncrementAuthorizationRoute = '/SalaryIncrementAuthorization';
+const String adminSalaryIncrementAuthorizationRoute = '/AdminSalaryIncrementAuthorization';
+const String salaryIncrementRequestReportRoute = '/SalaryIncrementRequestReport';
+const String myWorkAgreementRoute = '/myWorkAgreementRoute';
