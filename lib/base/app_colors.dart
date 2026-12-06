@@ -36,11 +36,15 @@ class AppColors {
   static const Color secondaryColor = Color(0xFFfcb63b);
   static const Color approveBtnColor = Colors.green;
   static const Color rejectBtnColor = Colors.red;
-  static const String baseURL = 'https://apitankhwapatra.tankhwapatra.co.in/';
+  // Production URLs:
+  // static const String baseURL = 'https://apitankhwapatra.tankhwapatra.co.in/';
+  // static const String baseURLWOSlash = 'https://apitankhwapatra.tankhwapatra.co.in';
+  // Local Wizi-backend (via `adb reverse tcp:3000 tcp:3000` on USB device)
+  static const String baseURL = 'http://127.0.0.1:3000/';
   static const String chatURL = 'https://chat.tankhwapatra.co.in';
   static const String serviceURL = 'https://apionlinemehta.onlinemehta.com/';
   static const String privacyPolicyUrl = 'https://tankhwapatra.com/privacy-policy';
-  static const String baseURLWOSlash = 'https://apitankhwapatra.tankhwapatra.co.in';
+  static const String baseURLWOSlash = 'http://127.0.0.1:3000';
   static const String connectError = 'Please Check Your Internet Connection!';
   static const String baseError = 'Something went wrong. Please try again.';
   static const String serverError = 'Having issue while getting data!';
